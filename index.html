@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Расписание в помощь — личный кабинет студента ЖГМК</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#dashboard" aria-label="Расписание в помощь — главная"><span
+          class="brand-mark">Ж</span><span><b>Расписание в помощь</b><small>ОБПОУ «ЖГМК» · Учебный
+            портал</small></span></a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Переключить тему"
+        title="Тёмная тема">◐</button>
+      <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="Открыть меню"
+        aria-expanded="false">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Главная навигация">
+        <a href="#dashboard" data-nav="dashboard">Главная</a><a href="#schedule" data-nav="schedule">Расписание</a><a
+          href="#requests" data-nav="requests">Мои заявки</a><a href="#profile" data-nav="profile">Профиль</a>
+        <a href="#admin" data-nav="admin" class="admin-link hidden">Администрирование</a>
+        <button id="logoutBtn" class="nav-logout" type="button">Выйти ↗</button>
+      </nav>
+    </header>
+    <main id="mainContent" tabindex="-1">
+      <section id="authView" class="auth-layout">
+        <article class="auth-intro">
+          <div class="eyebrow">ОБПОУ «ЖГМК» · ПОМОЩНИК КОЛЛЕДЖА</div>
+          <h1>Знания сегодня.<br><em>Профессия завтра.</em></h1>
+          <p>Ваше пространство для учёбы и профессионального роста. Изучайте материалы, следите за расписанием и
+            оставайтесь на связи с колледжем.</p>
+        </article>
+        <section class="auth-card" aria-label="Авторизация">
+          <div class="auth-tabs"><button class="auth-tab active" data-auth="login" type="button">Вход</button><button
+              class="auth-tab" data-auth="register" type="button">Регистрация</button></div>
+          <div id="loginPanel"><span class="eyebrow">С возвращением</span>
+            <h2>Войти в кабинет</h2>
+            <p class="muted">Введите данные своей учётной записи</p>
+            <form id="loginForm" novalidate><label for="loginEmail">Логин или email</label><input id="loginEmail"
+                name="login" autocomplete="username" placeholder="student@zhgmk.ru" required><small class="field-error"
+                data-error="login"></small><label for="loginPassword">Пароль</label><input id="loginPassword"
+                name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required
+                minlength="4"><small class="field-error" data-error="password"></small>
+              <p id="loginMessage" class="form-message" role="alert"></p><button class="primary-btn full"
+                type="submit">Войти в кабинет <span>→</span></button>
+            </form>
+          </div>
+          <div id="registerPanel" class="hidden"><span class="eyebrow">Новый пользователь</span>
+            <h2>Создать аккаунт</h2>
+            <p class="muted">Регистрация студента колледжа</p>
+            <form id="registerForm" novalidate><label for="regName">ФИО</label><input id="regName" required
+                minlength="5" placeholder="Иванов Иван Иванович"><small class="field-error"
+                data-error="regName"></small><label for="regGroup">Группа</label><input id="regGroup" required
+                placeholder="ИСП-24"><small class="field-error" data-error="regGroup"></small><label
+                for="regEmail">Email</label><input id="regEmail" type="email" required
+                placeholder="name@example.ru"><small class="field-error" data-error="regEmail"></small><label
+                for="regPassword">Пароль</label><input id="regPassword" type="password" required minlength="6"
+                placeholder="Не менее 6 символов"><small class="field-error" data-error="regPassword"></small>
+              <p id="registerMessage" class="form-message" role="alert"></p><button class="primary-btn full"
+                type="submit">Зарегистрироваться <span>→</span></button>
+            </form>
+          </div>
+        </section>
+      </section>
+      <section id="workspace" class="hidden">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow" id="pageEyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+            <h1 id="pageTitle">Добро пожаловать!</h1>
+            <p id="pageSubtitle" class="muted">Ваш учебный день начинается здесь.</p>
+          </div>
+          <div class="date-chip" id="todayLabel"></div>
+        </div>
+        <section id="dashboardPage" class="page-section">
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon blue">▦</span>
+              <div><small>Моя группа</small><strong id="dashGroup">—</strong></div>
+            </article>
+            <article class="stat-card"><span class="stat-icon green">✓</span>
+              <div><small>Активные заявки</small><strong id="dashRequests">0</strong></div>
+            </article>
+            <article class="stat-card"><span class="stat-icon amber">◷</span>
+              <div><small>Учебная неделя</small><strong>Пн — Сб</strong></div>
+            </article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">УЧЕБНЫЙ ПРОЦЕСС</span>
+                  <h2>Ближайшие занятия</h2>
+                </div><a href="#schedule" class="text-link">Всё расписание →</a>
+              </div>
+              <div id="dashboardLessons" class="lesson-list"></div>
+            </article>
+            <aside class="panel announcement"><span class="eyebrow">ВАЖНО</span>
+              <h2>Всё необходимое — в одном месте</h2>
+              <p>Проверяйте расписание, оформляйте заявки на справки и поддерживайте актуальность личных данных.</p>
+              <div class="announcement-icon">✦</div>
+            </aside>
+          </div>
+        </section>
+        <section id="schedulePage" class="page-section hidden">
+          <div class="toolbar"><label class="select-label" for="groupFilter">Учебная группа
+              <select id="groupFilter">
+                <option value="ИСП-24">ИСП-24</option>
+                <option value="И-24">И-24</option>
+                <option value="СА-24">СА-24</option>
+              </select></label><span class="muted" id="scheduleNote">Расписание на текущую неделю</span>
+          </div>
+          <div id="dayTabs" class="day-tabs" role="tablist" aria-label="Дни недели"></div>
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">РАСПИСАНИЕ ЗАНЯТИЙ</span>
+                <h2 id="scheduleDayTitle">Понедельник</h2>
+              </div><span class="live-label">● Учебная неделя</span>
+            </div>
+            <div id="scheduleTable" class="table-wrap">
+              <div class="loading">Загружаем расписание…</div>
+            </div>
+          </article>
+        </section>
+        <section id="requestsPage" class="page-section hidden">
+          <div class="two-column">
+            <article class="panel"><span class="eyebrow">ЭЛЕКТРОННЫЙ ДОКУМЕНТООБОРОТ</span>
+              <h2>Новая заявка</h2>
+              <p class="muted">Заполните форму, чтобы запросить справку</p>
+              <form id="requestForm" novalidate><label for="certificateType">Тип справки</label><select
+                  id="certificateType" required>
+                  <option value="">Выберите тип справки</option>
+                  <option>Справка с места учёбы</option>
+                  <option>Справка для военкомата</option>
+                  <option>Справка о стипендии</option>
+                  <option>Справка об обучении</option>
+                </select><small class="field-error" data-error="certificateType"></small><label
+                  for="requestReason">Причина обращения</label><textarea id="requestReason" rows="4" minlength="10"
+                  required placeholder="Укажите, куда и для чего требуется справка (не менее 10 символов)"></textarea>
+                <div class="field-foot"><small class="field-error" data-error="requestReason"></small><small
+                    id="reasonCounter" class="muted">0 / 10 символов</small></div><button id="requestSubmit"
+                  class="primary-btn" type="submit" disabled>Отправить заявку →</button>
+                <p id="requestMessage" class="form-message" role="status"></p>
+              </form>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">МОИ ОБРАЩЕНИЯ</span>
+                  <h2>История заявок</h2>
+                </div>
+              </div>
+              <div class="filter-pills" id="requestFilters"><button class="filter-pill active"
+                  data-filter="Все">Все</button><button class="filter-pill" data-filter="На рассмотрении">На
+                  рассмотрении</button><button class="filter-pill" data-filter="Готово">Готово</button><button
+                  class="filter-pill" data-filter="Отклонено">Отклонено</button></div>
+              <div id="myRequests" class="request-list"></div>
+            </article>
+          </div>
+        </section>
+        <section id="profilePage" class="page-section hidden">
+          <div class="profile-layout">
+            <aside class="panel profile-summary"><img id="profileAvatar" class="avatar"
+                src="https://images.unsplash.com/photo-1535713875002-d1d0cf377dense?w=160&h=160&fit=crop"
+                alt="Аватар пользователя">
+              <h2 id="profileName">Студент</h2>
+              <p id="profileGroupLabel" class="muted">Группа</p><span class="role-chip">Студент</span>
+            </aside>
+            <article class="panel"><span class="eyebrow">УЧЁТНАЯ ЗАПИСЬ</span>
+              <h2>Личные данные</h2>
+              <p class="muted">Изменения автоматически сохраняются в вашем профиле</p>
+              <form id="profileForm"><label for="profileFullName">ФИО</label><input id="profileFullName" required
+                  minlength="5"><label for="profileGroup">Группа</label><input id="profileGroup" required
+                  minlength="2"><label for="profileEmail">Email</label><input id="profileEmail" type="email" required
+                  pattern="[^\s@]+@[^\s@]+\.[^\s@]+"><label for="profileAvatarUrl">Ссылка на аватар</label><input
+                  id="profileAvatarUrl" type="url" pattern="https?://.+"
+                  placeholder="https://example.com/avatar.jpg"><small class="muted">Укажите прямую ссылку на
+                  изображение</small><button class="primary-btn" type="submit">Сохранить изменения →</button>
+                <p id="profileMessage" class="form-message" role="status"></p>
+              </form>
+            </article>
+          </div>
+        </section>
+        <section id="adminPage" class="page-section hidden">
+          <article class="panel"><span class="eyebrow">УПРАВЛЕНИЕ ОБРАЩЕНИЯМИ</span>
+            <h2>Панель администратора</h2>
+            <p class="muted">Заявки всех пользователей учебного портала</p>
+            <div id="allRequests" class="table-wrap"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer"><span></span><span></span></footer>
+  </div>
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button id="modalClose"
+        class="modal-close" aria-label="Закрыть" type="button">×</button><span class="eyebrow">ПОДТВЕРЖДЕНИЕ</span>
+      <h2 id="modalTitle">Вы уверены?</h2>
+      <p id="modalText" class="muted"></p>
+      <div class="modal-actions"><button id="modalCancel" class="secondary-btn" type="button">Назад</button><button
+          id="modalConfirm" class="danger-btn" type="button">Подтвердить</button></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+
+</html>
